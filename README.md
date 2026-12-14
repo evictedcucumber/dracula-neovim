@@ -2,8 +2,9 @@
 
 A [Dracula](https://draculatheme.com) colorscheme for Neovim, written in Lua.
 
-Covers Neovim's built-in highlights only: editor UI, syntax, Treesitter, LSP,
-diagnostics, diff, spell, and the terminal palette. No plugin highlights.
+Covers Neovim's built-in highlights: editor UI, syntax, Treesitter, LSP,
+diagnostics, diff, spell, and the terminal palette. Optional
+[mini.icons](https://github.com/echasnovski/mini.icons) highlights.
 
 ## Install
 
@@ -16,6 +17,14 @@ vim.pack.add({ "https://github.com/evictedcucumber/dracula-neovim" })
 ## Use
 
 ```lua
+vim.cmd.colorscheme("dracula")
+```
+
+For mini.icons highlights, call `setup` before loading the colorscheme. If
+mini.icons isn't installed, the colorscheme warns and loads without them.
+
+```lua
+require("dracula").setup({ mini_icons = true })
 vim.cmd.colorscheme("dracula")
 ```
 

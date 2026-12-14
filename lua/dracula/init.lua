@@ -1,5 +1,16 @@
 local M = {}
 
+---@class dracula.Options
+---@field mini_icons? boolean set mini.icons highlights; warns if mini.icons is not installed
+
+---@type dracula.Options
+local options = { mini_icons = false }
+
+---@param opts? dracula.Options
+function M.setup(opts)
+  options = vim.tbl_extend("force", options, opts or {})
+end
+
 ---@param c table<string, string> the palette
 ---@return table<string, vim.api.keyset.highlight>
 local function groups(c)
@@ -200,6 +211,29 @@ local function groups(c)
   }
 end
 
+---@param c table<string, string> the palette
+---@return table<string, vim.api.keyset.highlight>
+local function mini_icons_groups(c)
+  return {
+    MiniIconsAzure = { fg = c.bright_cyan },
+    MiniIconsBlue = { fg = c.bright_blue },
+    MiniIconsCyan = { fg = c.cyan },
+    MiniIconsGreen = { fg = c.green },
+    MiniIconsGrey = { fg = c.comment },
+    MiniIconsOrange = { fg = c.orange },
+    MiniIconsPurple = { fg = c.purple },
+    MiniIconsRed = { fg = c.red },
+    MiniIconsYellow = { fg = c.yellow },
+  }
+end
+
+---@param spec table<string, vim.api.keyset.highlight>
+local function apply(spec)
+  for name, hl in pairs(spec) do
+    vim.api.nvim_set_hl(0, name, hl)
+  end
+end
+
 function M.load()
   if vim.g.colors_name then
     vim.cmd.highlight("clear")
@@ -209,8 +243,17 @@ function M.load()
   vim.g.colors_name = "dracula"
 
   local c = require("dracula.palette")
-  for name, spec in pairs(groups(c)) do
-    vim.api.nvim_set_hl(0, name, spec)
+  apply(groups(c))
+
+  if options.mini_icons then
+    if pcall(require, "mini.icons") then
+      apply(mini_icons_groups(c))
+    else
+      vim.notify(
+        "dracula: mini_icons is enabled but mini.icons is not installed",
+        vim.log.levels.WARN
+      )
+    end
   end
 
   local terminal = {
