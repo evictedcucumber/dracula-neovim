@@ -208,6 +208,14 @@ local function groups(c)
     ["@lsp.type.namespace"] = { link = "@module" },
     ["@lsp.type.enumMember"] = { link = "@constant" },
     ["@lsp.mod.deprecated"] = { strikethrough = true },
+
+    -- nvim-treesitter captures whose Neovim default (often a link to Special)
+    -- or parent capture isn't the Dracula colour
+    ["@variable.parameter.builtin"] = { link = "@variable.parameter" },
+    ["@module.builtin"] = { fg = c.cyan, italic = true },
+    ["@attribute.builtin"] = { link = "@attribute" },
+    ["@string.special.symbol"] = { fg = c.purple },
+    ["@markup.math"] = { fg = c.purple },
   }
 end
 
