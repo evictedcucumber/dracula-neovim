@@ -11,7 +11,7 @@ Add this repository to your runtime path with any plugin manager, or with the
 built-in `vim.pack` (Neovim 0.12+):
 
 ```lua
-vim.pack.add({ "https://github.com/<you>/dracula-neovim" })
+vim.pack.add({ "https://github.com/evictedcucumber/dracula-neovim" })
 ```
 
 ## Use
