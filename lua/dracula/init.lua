@@ -219,26 +219,20 @@ local function groups(c)
   }
 end
 
----@param prefix string highlight group prefix, such as "MiniIcons"
 ---@param c table<string, string> the palette
 ---@return table<string, vim.api.keyset.highlight>
-local function icon_groups(prefix, c)
-  local colors = {
-    Azure = c.bright_cyan,
-    Blue = c.bright_blue,
-    Cyan = c.cyan,
-    Green = c.green,
-    Grey = c.comment,
-    Orange = c.orange,
-    Purple = c.purple,
-    Red = c.red,
-    Yellow = c.yellow,
+local function mini_icons_groups(c)
+  return {
+    MiniIconsAzure = { fg = c.bright_cyan },
+    MiniIconsBlue = { fg = c.bright_blue },
+    MiniIconsCyan = { fg = c.cyan },
+    MiniIconsGreen = { fg = c.green },
+    MiniIconsGrey = { fg = c.comment },
+    MiniIconsOrange = { fg = c.orange },
+    MiniIconsPurple = { fg = c.purple },
+    MiniIconsRed = { fg = c.red },
+    MiniIconsYellow = { fg = c.yellow },
   }
-  local spec = {}
-  for name, color in pairs(colors) do
-    spec[prefix .. name] = { fg = color }
-  end
-  return spec
 end
 
 ---@param spec table<string, vim.api.keyset.highlight>
@@ -258,11 +252,10 @@ function M.load()
 
   local c = require("dracula.palette")
   apply(groups(c))
-  apply(icon_groups("WhichKeyIcon", c))
 
   if options.mini_icons then
     if pcall(require, "mini.icons") then
-      apply(icon_groups("MiniIcons", c))
+      apply(mini_icons_groups(c))
     else
       vim.notify(
         "dracula: mini_icons is enabled but mini.icons is not installed",

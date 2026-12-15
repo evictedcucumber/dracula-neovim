@@ -6,8 +6,7 @@ Covers Neovim's built-in highlights: editor UI, syntax, Treesitter, LSP,
 diagnostics, diff, spell, and the terminal palette. Also covers the extra
 captures in [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)
 queries. Works with [fidget.nvim](https://github.com/j-hui/fidget.nvim) out of
-the box. Colours [which-key.nvim](https://github.com/folke/which-key.nvim)
-icons. Optional
+the box. Optional
 [mini.icons](https://github.com/echasnovski/mini.icons) highlights.
 
 ## Install
