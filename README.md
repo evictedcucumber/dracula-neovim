@@ -5,7 +5,8 @@ A [Dracula](https://draculatheme.com) colorscheme for Neovim, written in Lua.
 Covers Neovim's built-in highlights: editor UI, syntax, Treesitter, LSP,
 diagnostics, diff, spell, and the terminal palette. Also covers the extra
 captures in [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)
-queries. Optional
+queries. Works with [fidget.nvim](https://github.com/j-hui/fidget.nvim) out of
+the box. Optional
 [mini.icons](https://github.com/echasnovski/mini.icons) highlights.
 
 ## Install
