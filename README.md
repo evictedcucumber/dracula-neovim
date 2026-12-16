@@ -7,6 +7,7 @@ diagnostics, diff, spell, and the terminal palette. Also covers the extra
 captures in [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)
 queries. Optional
 [mini.icons](https://github.com/echasnovski/mini.icons),
+[mini.statusline](https://github.com/echasnovski/mini.statusline),
 [harpoon](https://github.com/evictedcucumber/harpoon), and
 [fzf-lua](https://github.com/ibhagwan/fzf-lua) highlights.
 
@@ -24,12 +25,17 @@ vim.pack.add({ "https://github.com/evictedcucumber/dracula-neovim" })
 vim.cmd.colorscheme("dracula")
 ```
 
-For mini.icons, harpoon, or fzf-lua highlights, call `setup` before loading the
-colorscheme. If the plugin isn't installed, the colorscheme warns and loads
+For mini.icons, mini.statusline, harpoon, or fzf-lua highlights, call `setup`
+before loading the colorscheme. If the plugin isn't installed, the colorscheme warns and loads
 without them.
 
 ```lua
-require("dracula").setup({ mini_icons = true, harpoon = true, fzf_lua = true })
+require("dracula").setup({
+  mini_icons = true,
+  mini_statusline = true,
+  harpoon = true,
+  fzf_lua = true,
+})
 vim.cmd.colorscheme("dracula")
 ```
 

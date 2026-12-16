@@ -2,11 +2,17 @@ local M = {}
 
 ---@class dracula.Options
 ---@field mini_icons? boolean set mini.icons highlights; warns if mini.icons is not installed
+---@field mini_statusline? boolean set mini.statusline highlights; warns if mini.statusline is not installed
 ---@field harpoon? boolean set harpoon highlights; warns if harpoon is not installed
 ---@field fzf_lua? boolean set fzf-lua highlights; warns if fzf-lua is not installed
 
 ---@type dracula.Options
-local options = { mini_icons = false, harpoon = false, fzf_lua = false }
+local options = {
+  mini_icons = false,
+  mini_statusline = false,
+  harpoon = false,
+  fzf_lua = false,
+}
 
 ---@param opts? dracula.Options
 function M.setup(opts)
@@ -239,6 +245,23 @@ end
 
 ---@param c table<string, string> the palette
 ---@return table<string, vim.api.keyset.highlight>
+local function mini_statusline_groups(c)
+  return {
+    MiniStatuslineModeNormal = { fg = c.bg, bg = c.purple, bold = true },
+    MiniStatuslineModeInsert = { fg = c.bg, bg = c.green, bold = true },
+    MiniStatuslineModeVisual = { fg = c.bg, bg = c.yellow, bold = true },
+    MiniStatuslineModeReplace = { fg = c.bg, bg = c.red, bold = true },
+    MiniStatuslineModeCommand = { fg = c.bg, bg = c.orange, bold = true },
+    MiniStatuslineModeOther = { fg = c.bg, bg = c.cyan, bold = true },
+    MiniStatuslineDevinfo = { fg = c.fg, bg = c.current_line },
+    MiniStatuslineFilename = { fg = c.fg, bg = c.bg_dark },
+    MiniStatuslineFileinfo = { link = "MiniStatuslineDevinfo" },
+    MiniStatuslineInactive = { fg = c.comment, bg = c.bg_dark },
+  }
+end
+
+---@param c table<string, string> the palette
+---@return table<string, vim.api.keyset.highlight>
 local function harpoon_groups(c)
   return {
     HarpoonNormal = { fg = c.fg, bg = c.bg_dark },
@@ -293,6 +316,17 @@ function M.load()
     else
       vim.notify(
         "dracula: mini_icons is enabled but mini.icons is not installed",
+        vim.log.levels.WARN
+      )
+    end
+  end
+
+  if options.mini_statusline then
+    if pcall(require, "mini.statusline") then
+      apply(mini_statusline_groups(c))
+    else
+      vim.notify(
+        "dracula: mini_statusline is enabled but mini.statusline is not installed",
         vim.log.levels.WARN
       )
     end
