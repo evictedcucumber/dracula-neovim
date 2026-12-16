@@ -2,9 +2,10 @@ local M = {}
 
 ---@class dracula.Options
 ---@field mini_icons? boolean set mini.icons highlights; warns if mini.icons is not installed
+---@field harpoon? boolean set harpoon highlights; warns if harpoon is not installed
 
 ---@type dracula.Options
-local options = { mini_icons = false }
+local options = { mini_icons = false, harpoon = false }
 
 ---@param opts? dracula.Options
 function M.setup(opts)
@@ -235,6 +236,17 @@ local function mini_icons_groups(c)
   }
 end
 
+---@param c table<string, string> the palette
+---@return table<string, vim.api.keyset.highlight>
+local function harpoon_groups(c)
+  return {
+    HarpoonNormal = { fg = c.fg, bg = c.bg_dark },
+    HarpoonBorder = { fg = c.comment, bg = c.bg_dark },
+    HarpoonTitle = { fg = c.purple, bg = c.bg_dark, bold = true },
+    HarpoonCurrentFile = { fg = c.yellow, bold = true },
+  }
+end
+
 ---@param spec table<string, vim.api.keyset.highlight>
 local function apply(spec)
   for name, hl in pairs(spec) do
@@ -259,6 +271,17 @@ function M.load()
     else
       vim.notify(
         "dracula: mini_icons is enabled but mini.icons is not installed",
+        vim.log.levels.WARN
+      )
+    end
+  end
+
+  if options.harpoon then
+    if pcall(require, "harpoon") then
+      apply(harpoon_groups(c))
+    else
+      vim.notify(
+        "dracula: harpoon is enabled but harpoon is not installed",
         vim.log.levels.WARN
       )
     end
