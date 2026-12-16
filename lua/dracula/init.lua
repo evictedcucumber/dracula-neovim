@@ -243,7 +243,7 @@ local function harpoon_groups(c)
     HarpoonNormal = { fg = c.fg, bg = c.bg_dark },
     HarpoonBorder = { fg = c.comment, bg = c.bg_dark },
     HarpoonTitle = { fg = c.purple, bg = c.bg_dark, bold = true },
-    HarpoonCurrentFile = { fg = c.yellow, bold = true },
+    HarpoonCurrentFile = { fg = c.green, bold = true },
   }
 end
 
