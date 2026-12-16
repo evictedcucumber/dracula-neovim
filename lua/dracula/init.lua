@@ -3,9 +3,10 @@ local M = {}
 ---@class dracula.Options
 ---@field mini_icons? boolean set mini.icons highlights; warns if mini.icons is not installed
 ---@field harpoon? boolean set harpoon highlights; warns if harpoon is not installed
+---@field fzf_lua? boolean set fzf-lua highlights; warns if fzf-lua is not installed
 
 ---@type dracula.Options
-local options = { mini_icons = false, harpoon = false }
+local options = { mini_icons = false, harpoon = false, fzf_lua = false }
 
 ---@param opts? dracula.Options
 function M.setup(opts)
@@ -247,6 +248,27 @@ local function harpoon_groups(c)
   }
 end
 
+---@param c table<string, string> the palette
+---@return table<string, vim.api.keyset.highlight>
+local function fzf_lua_groups(c)
+  return {
+    FzfLuaNormal = { fg = c.fg, bg = c.bg_dark },
+    FzfLuaBorder = { fg = c.comment, bg = c.bg_dark },
+    FzfLuaTitle = { fg = c.purple, bg = c.bg_dark, bold = true },
+    FzfLuaHeaderBind = { fg = c.yellow },
+    FzfLuaHeaderText = { fg = c.red },
+    FzfLuaPathColNr = { fg = c.cyan },
+    FzfLuaPathLineNr = { fg = c.green },
+    FzfLuaLivePrompt = { fg = c.pink },
+    FzfLuaLiveSym = { fg = c.pink },
+    FzfLuaBufNr = { fg = c.yellow },
+    FzfLuaBufFlagCur = { fg = c.red },
+    FzfLuaBufFlagAlt = { fg = c.cyan },
+    FzfLuaTabTitle = { fg = c.cyan, bold = true },
+    FzfLuaTabMarker = { fg = c.yellow, bold = true },
+  }
+end
+
 ---@param spec table<string, vim.api.keyset.highlight>
 local function apply(spec)
   for name, hl in pairs(spec) do
@@ -282,6 +304,17 @@ function M.load()
     else
       vim.notify(
         "dracula: harpoon is enabled but harpoon is not installed",
+        vim.log.levels.WARN
+      )
+    end
+  end
+
+  if options.fzf_lua then
+    if pcall(require, "fzf-lua") then
+      apply(fzf_lua_groups(c))
+    else
+      vim.notify(
+        "dracula: fzf_lua is enabled but fzf-lua is not installed",
         vim.log.levels.WARN
       )
     end

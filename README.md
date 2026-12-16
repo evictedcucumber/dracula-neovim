@@ -6,8 +6,9 @@ Covers Neovim's built-in highlights: editor UI, syntax, Treesitter, LSP,
 diagnostics, diff, spell, and the terminal palette. Also covers the extra
 captures in [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)
 queries. Optional
-[mini.icons](https://github.com/echasnovski/mini.icons) and
-[harpoon](https://github.com/evictedcucumber/harpoon) highlights.
+[mini.icons](https://github.com/echasnovski/mini.icons),
+[harpoon](https://github.com/evictedcucumber/harpoon), and
+[fzf-lua](https://github.com/ibhagwan/fzf-lua) highlights.
 
 ## Install
 
@@ -23,12 +24,12 @@ vim.pack.add({ "https://github.com/evictedcucumber/dracula-neovim" })
 vim.cmd.colorscheme("dracula")
 ```
 
-For mini.icons or harpoon highlights, call `setup` before loading the
+For mini.icons, harpoon, or fzf-lua highlights, call `setup` before loading the
 colorscheme. If the plugin isn't installed, the colorscheme warns and loads
 without them.
 
 ```lua
-require("dracula").setup({ mini_icons = true, harpoon = true })
+require("dracula").setup({ mini_icons = true, harpoon = true, fzf_lua = true })
 vim.cmd.colorscheme("dracula")
 ```
 
