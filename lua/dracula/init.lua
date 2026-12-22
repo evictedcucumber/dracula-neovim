@@ -292,6 +292,21 @@ local function fzf_lua_groups(c)
   }
 end
 
+local plugins = {
+  {
+    option = "mini_icons",
+    module = "mini.icons",
+    groups = mini_icons_groups,
+  },
+  {
+    option = "mini_statusline",
+    module = "mini.statusline",
+    groups = mini_statusline_groups,
+  },
+  { option = "harpoon", module = "harpoon", groups = harpoon_groups },
+  { option = "fzf_lua", module = "fzf-lua", groups = fzf_lua_groups },
+}
+
 ---@param spec table<string, vim.api.keyset.highlight>
 local function apply(spec)
   for name, hl in pairs(spec) do
@@ -310,50 +325,23 @@ function M.load()
   local c = require("dracula.palette")
   apply(groups(c))
 
-  if options.mini_icons then
-    if pcall(require, "mini.icons") then
-      apply(mini_icons_groups(c))
-    else
-      vim.notify(
-        "dracula: mini_icons is enabled but mini.icons is not installed",
-        vim.log.levels.WARN
-      )
+  for _, plugin in ipairs(plugins) do
+    if options[plugin.option] then
+      if pcall(require, plugin.module) then
+        apply(plugin.groups(c))
+      else
+        vim.notify(
+          ("dracula: %s is enabled but %s is not installed"):format(
+            plugin.option,
+            plugin.module
+          ),
+          vim.log.levels.WARN
+        )
+      end
     end
   end
 
-  if options.mini_statusline then
-    if pcall(require, "mini.statusline") then
-      apply(mini_statusline_groups(c))
-    else
-      vim.notify(
-        "dracula: mini_statusline is enabled but mini.statusline is not installed",
-        vim.log.levels.WARN
-      )
-    end
-  end
-
-  if options.harpoon then
-    if pcall(require, "harpoon") then
-      apply(harpoon_groups(c))
-    else
-      vim.notify(
-        "dracula: harpoon is enabled but harpoon is not installed",
-        vim.log.levels.WARN
-      )
-    end
-  end
-
-  if options.fzf_lua then
-    if pcall(require, "fzf-lua") then
-      apply(fzf_lua_groups(c))
-    else
-      vim.notify(
-        "dracula: fzf_lua is enabled but fzf-lua is not installed",
-        vim.log.levels.WARN
-      )
-    end
-  end
-
+  -- stylua: ignore
   local terminal = {
     c.bg_dark, c.red, c.green, c.yellow, c.purple, c.pink, c.cyan, c.fg,
     c.comment, c.bright_red, c.bright_green, c.bright_yellow,
