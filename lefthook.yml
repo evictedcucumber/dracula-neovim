@@ -1,0 +1,10 @@
+pre-commit:
+  jobs:
+    - name: stylua
+      glob: "*.lua"
+      run: stylua --check {staged_files}
+
+pre-push:
+  jobs:
+    - name: test
+      run: just test
