@@ -15,7 +15,7 @@ Highlights for these plugins are optional:
 
 ## Install
 
-Install with Neovim's built-in `vim.pack` (Neovim 0.12+):
+Requires Neovim 0.13 or later. Install with the built-in `vim.pack`:
 
 ```lua
 vim.pack.add({ "https://github.com/evictedcucumber/dracula-neovim" })
