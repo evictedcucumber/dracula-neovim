@@ -46,4 +46,4 @@ The colours are in `lua/dracula/palette.lua`: `require("dracula.palette")`.
 ## Develop
 
 Enter the dev shell with `nix develop`, then run `just --list` to see the
-recipes for formatting and testing.
+formatting recipes.
