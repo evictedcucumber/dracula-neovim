@@ -30,7 +30,19 @@ local plugins = {
   fzf_lua = { module = "fzf-lua", group = "FzfLuaNormal" },
 }
 
+local defaults = vim.api.nvim_get_hl(0, {})
 assert(#load() == 0)
+for group, default in pairs(defaults) do
+  -- Neovim only shows these two families when debugging itself
+  local internal = group == "NvimInternalError" or group:find("^RedrawDebug")
+  if (default.fg or default.bg or default.sp) and not internal then
+    assert(
+      not vim.deep_equal(vim.api.nvim_get_hl(0, { name = group }), default),
+      group .. " keeps Neovim's default colours"
+    )
+  end
+end
+
 assert(vim.g.colors_name == "dracula")
 assert(vim.api.nvim_get_hl(0, { name = "Normal" }).bg == 0x282A36)
 assert(vim.g.terminal_color_0 == "#21222C")
