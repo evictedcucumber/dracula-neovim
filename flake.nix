@@ -17,7 +17,6 @@
         packages = [
           pkgs.just
           pkgs.lefthook
-          pkgs.neovim
           pkgs.stylua
         ];
         shellHook = "lefthook install >/dev/null";
