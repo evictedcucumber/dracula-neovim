@@ -25,7 +25,6 @@ local function groups(c)
   return {
     -- Editor UI
     Normal = { fg = c.fg, bg = c.bg },
-    NormalNC = { link = "Normal" },
     NormalFloat = { fg = c.fg, bg = c.bg_dark },
     FloatBorder = { fg = c.comment, bg = c.bg_dark },
     FloatTitle = { fg = c.purple, bg = c.bg_dark, bold = true },
