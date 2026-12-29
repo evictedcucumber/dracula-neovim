@@ -28,8 +28,7 @@ vim.cmd.colorscheme("dracula")
 ```
 
 For mini.icons, mini.statusline, harpoon, or fzf-lua highlights, call `setup`
-before loading the colorscheme. If an enabled plugin isn't installed, the
-colorscheme warns and skips that plugin's highlights.
+before loading the colorscheme.
 
 ```lua
 require("dracula").setup({

@@ -1,10 +1,10 @@
 local M = {}
 
 ---@class dracula.Options
----@field mini_icons? boolean set mini.icons highlights; warns if mini.icons is not installed
----@field mini_statusline? boolean set mini.statusline highlights; warns if mini.statusline is not installed
----@field harpoon? boolean set harpoon highlights; warns if harpoon is not installed
----@field fzf_lua? boolean set fzf-lua highlights; warns if fzf-lua is not installed
+---@field mini_icons? boolean set mini.icons highlights
+---@field mini_statusline? boolean set mini.statusline highlights
+---@field harpoon? boolean set harpoon highlights
+---@field fzf_lua? boolean set fzf-lua highlights
 
 ---@type dracula.Options
 local options = {
@@ -341,18 +341,10 @@ local function fzf_lua_groups(c)
 end
 
 local plugins = {
-  {
-    option = "mini_icons",
-    module = "mini.icons",
-    groups = mini_icons_groups,
-  },
-  {
-    option = "mini_statusline",
-    module = "mini.statusline",
-    groups = mini_statusline_groups,
-  },
-  { option = "harpoon", module = "harpoon", groups = harpoon_groups },
-  { option = "fzf_lua", module = "fzf-lua", groups = fzf_lua_groups },
+  mini_icons = mini_icons_groups,
+  mini_statusline = mini_statusline_groups,
+  harpoon = harpoon_groups,
+  fzf_lua = fzf_lua_groups,
 }
 
 ---@param spec table<string, vim.api.keyset.highlight>
@@ -373,19 +365,9 @@ function M.load()
   local c = require("dracula.palette")
   apply(groups(c))
 
-  for _, plugin in ipairs(plugins) do
-    if options[plugin.option] then
-      if pcall(require, plugin.module) then
-        apply(plugin.groups(c))
-      else
-        vim.notify(
-          ("dracula: %s is enabled but %s is not installed"):format(
-            plugin.option,
-            plugin.module
-          ),
-          vim.log.levels.WARN
-        )
-      end
+  for option, plugin_groups in pairs(plugins) do
+    if options[option] then
+      apply(plugin_groups(c))
     end
   end
 
