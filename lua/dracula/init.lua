@@ -254,6 +254,12 @@ local function groups(c)
     ["@tag.delimiter"] = { fg = c.fg },
 
     -- LSP semantic tokens
+    -- Cleared so the more specific treesitter captures show through
+    ["@lsp.type.variable"] = {},
+    ["@lsp.type.macro"] = { link = "@function.macro" },
+    ["@lsp.type.modifier"] = { link = "@keyword" },
+    ["@lsp.typemod.function.defaultLibrary"] = { link = "@function.builtin" },
+    ["@lsp.typemod.variable.defaultLibrary"] = { link = "@variable.builtin" },
     ["@lsp.type.parameter"] = { link = "@variable.parameter" },
     ["@lsp.type.namespace"] = { link = "@module" },
     ["@lsp.type.enumMember"] = { link = "@constant" },
